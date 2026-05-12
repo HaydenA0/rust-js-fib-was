@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fibonacci JS vs Rust Wasm</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <p class="eyebrow">Latency Comparator</p>
+        <h1>Fibonacci in JavaScript vs Rust WebAssembly</h1>
+        <p class="intro">
+          Enter a number, run both implementations with the same classic
+          recursive formula, and compare their average execution time.
+        </p>
+
+        <form id="benchmark-form" class="controls">
+          <label>
+            Fibonacci input
+            <input id="fib-input" type="number" min="0" max="45" value="35" />
+          </label>
+
+          <label>
+            Iterations
+            <input id="iterations-input" type="number" min="1" max="100" value="10" />
+          </label>
+
+          <button type="submit">Run benchmark</button>
+        </form>
+
+        <p id="status" class="status">Loading WebAssembly module...</p>
+      </section>
+
+      <section class="results-grid">
+        <article class="result-card">
+          <h2>JavaScript</h2>
+          <p><span>Result</span><strong id="js-result">-</strong></p>
+          <p><span>Total time</span><strong id="js-total">-</strong></p>
+          <p><span>Average</span><strong id="js-average">-</strong></p>
+        </article>
+
+        <article class="result-card">
+          <h2>Rust WebAssembly</h2>
+          <p><span>Result</span><strong id="wasm-result">-</strong></p>
+          <p><span>Total time</span><strong id="wasm-total">-</strong></p>
+          <p><span>Average</span><strong id="wasm-average">-</strong></p>
+        </article>
+
+        <article class="result-card accent">
+          <h2>Comparison</h2>
+          <p><span>Faster implementation</span><strong id="winner">-</strong></p>
+          <p><span>Speed ratio</span><strong id="ratio">-</strong></p>
+          <p><span>Output check</span><strong id="match">-</strong></p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
